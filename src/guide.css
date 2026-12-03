@@ -19,7 +19,7 @@
 .guide-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .guide-tools button{border:1px solid #d2e6df;background:#f6fbf8;color:#165a51;border-radius:8px;padding:6px 9px;font-size:.72rem}
 .guide-bubble .source-link{margin-top:6px;max-width:100%;white-space:normal}
-.guide-compose-row{align-items:stretch}.guide-compose-row input{font-size:16px}
+.guide-compose-row{align-items:stretch}.guide-compose-row input{font-size:1rem}
 .guide-privacy{font-size:.68rem!important;margin-top:7px}
 .guide-thinking{font-size:.8rem;color:#2a675f;padding:8px 12px}
 @media(max-width:600px){.guide-fab#guideFab{width:64px;height:64px;right:14px;bottom:max(14px,env(safe-area-inset-bottom))}.modal-backdrop:has(.guide-conversation){padding:6px;align-items:flex-end}.modal:has(.guide-conversation){max-height:calc(100dvh - 12px);padding:14px 11px 12px}.guide-conversation{height:44dvh}.guide-dialog-head .guide-face{width:48px;height:48px}}
