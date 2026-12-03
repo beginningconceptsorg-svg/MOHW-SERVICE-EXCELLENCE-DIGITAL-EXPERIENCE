@@ -36,6 +36,7 @@ function create({engine,base,catalogue=[],config=root.AmbassadorConfig,cloud=mak
  return {...a,context:{...c,ambassador:{subject:subject||"report",history,lastEvidence:last}}};}
  function local(q,p){
  let s=norm(q),a=engine.answer(q,p);if(!s||deny.test(s)||(boundary(a)&&a.kind!=="Source navigation"))return a;
+ if(!fresh.test(s)){const synthesis=root.StudyReasoning?.answer(q,p,root.STUDY);if(synthesis)return synthesis;}
  if(/^(whats your name|what is your name|who are you|are you ella|what should i call you|what do i call you)$/.test(s))return message("I'm Ella, your digital Service Excellence Guide. I help you explore the study, EEHCSD and the Ministry, and find practical ways to improve service. I'm a digital guide, not a Ministry officer.",p,[],["What was this study about?","What is EEHCSD?","What can I do here?"]);
  if(/^(hi|hello|hey|good morning|good evening|good afternoon|hiya|hey ella|hello ella|hi ella)$/.test(s))return message("Hello! I'm Ella. What would you like to explore today — the study, the Ministry, or ways to improve service?",p,[],["What was this study about?","Who conducted it?","What can I do here?"]);
  if(/^(thanks|thank you|thank you ella|thanks ella|much appreciated)$/.test(s))return message("You're welcome! I'm here whenever you need me.",p);

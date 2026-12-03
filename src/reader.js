@@ -103,7 +103,7 @@ class Reader {
  syncFull(){this.el("srFullscreen").textContent=document.fullscreenElement===this.root||this.root.classList.contains("sr-fallback-full")?"Exit full screen":"⛶ Full screen";}
  async load(){
   try{
-   const res=await fetch(REPORT,{credentials:"same-origin",cache:"no-store",redirect:"follow"});
+   const res=await fetch(REPORT,{credentials:"same-origin",cache:"no-store",redirect:"follow",signal:AbortSignal.timeout?.(20000)});
    if(!res.ok)throw Error("Report not available (HTTP "+res.status+").");
    if(new URL(res.url,location.href).origin!==location.origin)throw Error("Report delivery must stay on this approved site.");
    const buffer=await res.arrayBuffer();if(this.destroyed)return;

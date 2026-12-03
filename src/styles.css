@@ -272,3 +272,36 @@ body.contrast :focus-visible { outline: 3px solid #0049a3 !important; outline-of
  body.large-text :is(.journey-grid, .intel-kpis, .intel-grid) { grid-template-columns: minmax(0,1fr); }
  body.large-text .top-actions { flex-wrap: wrap; }
 }
+
+.welcome-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.75rem);
+  padding: clamp(1rem, 3vw, 2.75rem);
+  background: #092e3a;
+  color: #fff;
+  border-radius: 1.5rem;
+}
+.welcome-stage h1 { color: inherit; font-size: clamp(1.9rem, 4vw, 3.8rem); line-height: 1.08; margin: 0; }
+.welcome-stage p { color: inherit; }
+.welcome-stage .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.welcome-stage .hero-actions > * { white-space: normal; }
+.welcome-stage .guide-film { background: #061c25; border-radius: 1rem; overflow: hidden; min-width: 0; }
+.welcome-stage video { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; }
+.welcome-summary { grid-column: 1 / -1; }
+.welcome-summary summary { cursor: pointer; }
+.home-page > section:first-child img { max-height: 34vh; object-fit: contain; background: #092e3a; }
+.journey-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; margin-block: 1rem 2rem; }
+.journey-grid a { display: block; padding: 1.25rem; border: 1px solid #dce6eb; border-radius: 1rem; background: #fff; color: #092e3a; text-decoration: none; }
+.journey-grid a:hover { border-color: #087f78; }
+.journey-grid strong { display: block; font-size: 1.3rem; }
+.finding-context { border-top: 1px solid currentColor; margin-top: .9rem; padding-top: .75rem; }
+.icon-action svg { display: block; margin: auto; }
+body.contrast .journey-grid a { background: #000; color: #fff; }
+@media (max-width: 760px) {
+  .welcome-stage { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-height: 740px) and (min-width: 761px) {
+  .home-page > section:first-child img { max-height: 28vh; }
+}

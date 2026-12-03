@@ -10,6 +10,11 @@ async function run(w,assert){
  await ask("What is EEHCSD?","fairer",r=>r.links.length>0);await ask("Why?","Cabinet",r=>r.links.length>0);await ask("When?","7 May 2024");await ask("Where?","Sylvan Avenue");await ask("Back to the study","54%");await ask("How?","structured survey");await ask("Who did it?","Customer Service Branch");
  p=null;await ask("What's your name?","Ella");await ask("What can I do on this website?","compare divisions",r=>r.actions.length===8);
  for(let [q,route] of [["Take me to the results","results"],["Open the original PDF","library"],["Take me to the recommendations","action"],["Open division comparisons","divisions"],["Go to the homepage","home"],["Show me the page for research methods","study"],["Open the staff experiences","voices"],["Open the practice quiz","learn"]])await ask(q,"open",r=>r.actions?.[0].route===route);
+ p=null;
+ await ask("What scored lowest, and which proposed action addresses it?", "44%",r=>r.text.includes("28%")&&r.text.includes("workstream 6")&&r.pages.includes(72));
+ await ask("Who would lead the proposed action?", "Heads of Division/Branch");
+ await ask("Where did you get that?", "report pages",r=>r.pages.includes(72));
+ await ask("Explain this finding about Communication and the proposed action.", "workstream 9",r=>r.pages.includes(49)&&r.pages.includes(73));
  p=null;await ask("What was the overall score?","54%");
  const approved={...config,cloud:{enabled:true,approved:true,classification:"public-approved",mode:"interpret-only",consentRequired:true,endpoint:"https://ai.beginningconcepts.org/v1/chat"}};
  let payload=null;const mockAbort=()=>({abort(){},signal:{}});const fake=E.makeCloud({config:approved,hasConsent:()=>true,abortFactory:mockAbort,fetcher:async(u,o)=>{calls++;payload=JSON.parse(o.body);return {ok:true,json:async()=>({tenant_id:config.tenant,mode:"interpret-only",rewritten_question:"What is EEHCSD?"})};}});
@@ -20,4 +25,4 @@ async function run(w,assert){
  const noConsent=E.makeCloud({config:approved,hasConsent:()=>false,fetcher:async()=>{throw Error("not allowed");}});assert(await noConsent.interpret("What does the Ministry do?")===null,"no consent");count++;
  const bad=E.makeCloud({config:approved,hasConsent:()=>true,abortFactory:mockAbort,fetcher:async()=>({ok:true,json:async()=>({tenant_id:"other",mode:"interpret-only",rewritten_question:"What is EEHCSD?"})})});assert(await bad.interpret("What does the Ministry do?")===null,"wrong tenant rejected");count++;return count;
 }
-const s={window:{},setTimeout,clearTimeout,AbortController};for(const p of ["src/data.js","src/guide.js","src/ambassador-config.js","src/bc-ambassador.js"])vm.runInNewContext(fs.readFileSync(p,"utf8"),s,{filename:p});console.log("Ambassador scenarios passed:",await run(s.window,assert));
+const s={window:{},setTimeout,clearTimeout,AbortController};for(const p of ["src/data.js","src/study-reasoning.js","src/guide.js","src/ambassador-config.js","src/bc-ambassador.js"])vm.runInNewContext(fs.readFileSync(p,"utf8"),s,{filename:p});console.log("Ambassador scenarios passed:",await run(s.window,assert));
